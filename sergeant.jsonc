@@ -51,6 +51,15 @@
       "into": "packages/libraries/ts/dom/luau-web-checker/dist",
       "tools": ["node"],
     },
+    "integration-tests": {
+      "check": true,
+      "cache": false,
+      "run": ["node", "scripts/integration-tests.effect.mjs"],
+      "tools": ["bun", "node"],
+      "dependsOn": ["library-dist"],
+      "inputs": ["scripts/integration-tests.effect.mjs"],
+      "description": "Run Bun suites that require the installed, built checkout and WASM",
+    },
     "pack": {
       "check": true,
       "cache": true,
@@ -75,6 +84,7 @@
     "docs-worker-types": {
       "check": true,
       "cache": true,
+      "tools": ["node"],
       "run": ["node", "node_modules/typescript/bin/tsc", "-p", "packages/runtimes/docs/tsconfig.worker.json"],
       "dependsOn": ["library-dist"],
       "inputs": [
@@ -91,6 +101,7 @@
     "docs-config-types": {
       "check": true,
       "cache": true,
+      "tools": ["node"],
       "run": ["node", "node_modules/typescript/bin/tsc", "-p", "packages/runtimes/docs/tsconfig.ec.json"],
       "dependsOn": ["library-dist"],
       "inputs": [

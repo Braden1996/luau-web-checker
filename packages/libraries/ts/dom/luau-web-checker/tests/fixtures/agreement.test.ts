@@ -14,9 +14,9 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 
-import { Checker } from "../src/index.js";
+import { Checker } from "../../src/index.js";
 
-const fixturesDir = join(import.meta.dir, "fixtures");
+const fixturesDir = import.meta.dir;
 
 interface Reported {
   readonly line: number;

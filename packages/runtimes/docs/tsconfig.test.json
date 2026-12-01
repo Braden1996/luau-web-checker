@@ -1,3 +1,4 @@
 {
-  "extends": ["../../../tsconfig.base.json", "@sgt-build/tsconfig/bun-test"]
+  "extends": ["../../../tsconfig.base.json", "@sgt-build/tsconfig/bun-test"],
+  "files": ["fixtures/examples.test.ts"]
 }

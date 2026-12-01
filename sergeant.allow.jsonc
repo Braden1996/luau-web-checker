@@ -15,13 +15,13 @@
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/agreement.test.ts",
+      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/agreement.test.ts",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/expressive-code.test.ts",
+      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/expressive-code.test.ts",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
@@ -45,7 +45,7 @@
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/queries.test.ts",
+      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/queries.test.ts",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
