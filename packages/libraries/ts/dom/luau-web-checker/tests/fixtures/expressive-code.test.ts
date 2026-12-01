@@ -12,8 +12,8 @@ import {
   isTrivialHover,
   pluginLuauTypes,
   SnippetError,
-} from "../src/expressive-code.js";
-import { Checker } from "../src/index.js";
+} from "../../src/expressive-code.js";
+import { Checker } from "../../src/index.js";
 
 const DEFINITIONS = [
   "declare function getMoney(): number",

@@ -4,10 +4,10 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { Checker, DefinitionsError, LUAU_VERSION } from "../src/index.js";
+import { Checker, DefinitionsError, LUAU_VERSION } from "../../src/index.js";
 
-const api = readFileSync(join(import.meta.dir, "fixtures", "ui", "api.d.luau"), "utf8");
-const ok = readFileSync(join(import.meta.dir, "fixtures", "ui", "ok.luau"), "utf8").replaceAll("\r\n", "\n");
+const api = readFileSync(join(import.meta.dir, "ui", "api.d.luau"), "utf8");
+const ok = readFileSync(join(import.meta.dir, "ui", "ok.luau"), "utf8").replaceAll("\r\n", "\n");
 
 let checker: Checker;
 

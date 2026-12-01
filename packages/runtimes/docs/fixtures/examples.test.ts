@@ -6,9 +6,9 @@ import { join } from "node:path";
 
 import { Checker } from "luau-web-checker";
 
-import { EXAMPLES } from "./examples.ts";
+import { EXAMPLES } from "../src/components/playground/examples.ts";
 
-const exampleApi = readFileSync(join(import.meta.dir, "..", "..", "lib", "example-api.d.luau"), "utf8");
+const exampleApi = readFileSync(join(import.meta.dir, "..", "src", "lib", "example-api.d.luau"), "utf8");
 const ERROR_KINDS: ReadonlySet<string> = new Set(["TypeError", "SyntaxError"]);
 const EXPECTED_ERRORS: Readonly<Record<string, number>> = { "type-functions": 1 };
 
