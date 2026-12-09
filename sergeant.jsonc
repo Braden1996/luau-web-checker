@@ -3,8 +3,6 @@
   "plugins": ["ts", "bun", "oxlint", "astro", "actionlint", "zizmor", "shellcheck", "secrets"],
   "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
   "typescript": {
-    "tsconfig": "repo",
-    "strictness": "enforce",
     "checker": "tsc",
   },
   "cache": {
