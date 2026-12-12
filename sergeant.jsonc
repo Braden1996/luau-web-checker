@@ -87,6 +87,9 @@
       "dependsOn": ["library-dist"],
       "inputs": [
         "packages/runtimes/docs/package.json",
+        "packages/libraries/ts/dom/luau-web-checker/package.json",
+        "packages/libraries/ts/dom/luau-web-checker/src/**",
+        "packages/libraries/ts/dom/luau-web-checker/types/**",
         "packages/runtimes/docs/tsconfig.worker.json",
         "packages/runtimes/docs/src/**",
         "packages/runtimes/docs/types/**",
@@ -104,6 +107,9 @@
       "dependsOn": ["library-dist"],
       "inputs": [
         "packages/runtimes/docs/package.json",
+        "packages/libraries/ts/dom/luau-web-checker/package.json",
+        "packages/libraries/ts/dom/luau-web-checker/src/**",
+        "packages/libraries/ts/dom/luau-web-checker/types/**",
         "packages/runtimes/docs/tsconfig.ec.json",
         "packages/runtimes/docs/src/**",
         "packages/runtimes/docs/types/**",

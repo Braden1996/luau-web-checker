@@ -13,14 +13,17 @@
   "type": "module",
   "exports": {
     ".": {
+      "@sgt-build/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./expressive-code": {
+      "@sgt-build/source": "./src/expressive-code.ts",
       "types": "./dist/expressive-code.d.ts",
       "default": "./dist/expressive-code.js"
     },
     "./pretty": {
+      "@sgt-build/source": "./src/pretty.ts",
       "types": "./dist/pretty.d.ts",
       "default": "./dist/pretty.js"
     },
@@ -28,6 +31,9 @@
     "./package.json": "./package.json"
   },
   "imports": {
+    "#style-settings": {
+      "types": "./types/expressive-code.d.ts"
+    },
     "#luau-checker-native": {
       "types": "./types/luau-checker.d.mts",
       "default": "./dist/luau-checker.mjs"
