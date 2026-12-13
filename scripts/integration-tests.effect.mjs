@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 import { spawnSync } from "node:child_process";
 import { realpathSync } from "node:fs";
 import { dirname } from "node:path";
