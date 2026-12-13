@@ -51,6 +51,7 @@
     },
     "integration-tests": {
       "check": true,
+      "mode": "live",
       "cache": false,
       "run": ["node", "scripts/integration-tests.effect.mjs"],
       "tools": ["bun", "node"],
