@@ -5,6 +5,8 @@
 import type { ExpressiveCodeTheme, ResolverContext } from "@expressive-code/core";
 import { PluginStyleSettings } from "@expressive-code/core";
 
+import type {} from "#style-settings";
+
 import type { TokenKind } from "./pretty.js";
 
 /** The colour the theme gives the most specific of these TextMate scopes, if any. */
