@@ -25,11 +25,6 @@ jobs:
         with:
           seal-sysctl: "true"
       - uses: ./.github/actions/prepare
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.27.1 # zizmor: ignore[unpinned-uses]
-        with:
-          check: "false"
-          test: "false"
-          build: "false"
       - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.27.1 # zizmor: ignore[unpinned-uses]
         with:
           unit: docs

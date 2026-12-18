@@ -24,3 +24,8 @@ runs:
       env:
         MISE_DISABLE_TOOLS: http:sgt
       run: bun run wasm:prepare
+    - name: Build the checker exports before type-aware lint and tests
+      shell: bash
+      run: |
+        sgt --no-daemon install --frozen
+        sgt --no-daemon run library-dist

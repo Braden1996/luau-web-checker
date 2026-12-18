@@ -30,3 +30,5 @@ jobs:
         with:
           cache: "true"
       - uses: Braden1996/sergeant-releases/actions/ci@v0.27.1 # zizmor: ignore[unpinned-uses]
+        with:
+          install: "false"
