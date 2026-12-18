@@ -52,10 +52,25 @@
     "integration-tests": {
       "check": true,
       "cache": false,
-      "run": ["node", "scripts/integration-tests.effect.mjs"],
-      "tools": ["bun", "node"],
+      "run": [
+        "bun",
+        "test",
+        "./packages/libraries/ts/dom/luau-web-checker/tests/fixtures/agreement.test.ts",
+        "./packages/libraries/ts/dom/luau-web-checker/tests/fixtures/expressive-code.test.ts",
+        "./packages/libraries/ts/dom/luau-web-checker/tests/fixtures/queries.test.ts",
+        "./packages/runtimes/docs/fixtures/examples.test.ts",
+      ],
+      "tools": ["bun", "luau-lsp"],
       "dependsOn": ["library-dist"],
-      "inputs": ["scripts/integration-tests.effect.mjs"],
+      "inputs": [
+        "packages/libraries/ts/dom/luau-web-checker/package.json",
+        "packages/libraries/ts/dom/luau-web-checker/src/**",
+        "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/**",
+        "packages/runtimes/docs/package.json",
+        "packages/runtimes/docs/fixtures/**",
+        "packages/runtimes/docs/src/components/playground/examples.ts",
+        "packages/runtimes/docs/src/lib/example-api.d.luau",
+      ],
       "description": "Run Bun suites that require the installed, built checkout and WASM",
     },
     "pack": {

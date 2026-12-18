@@ -2,8 +2,7 @@
 
 ## Setup
 
-Install [mise](https://mise.jdx.dev/) and run `mise install`. The pinned Sergeant 0.15.0 config tarballs
-must be available in the sibling `../sergeant/dist/npm/` directory. CI populates that directory from npm.
+Install [mise](https://mise.jdx.dev/) and run `mise install`. Run `sgt install --frozen` to install the pinned presets from npm.
 
 Run these commands from the repository root:
 
