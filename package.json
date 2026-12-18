@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
-    "wasm:prepare": "bun packages/libraries/ts/dom/luau-web-checker/scripts/build-wasm.effect.ts"
+    "wasm:prepare": "bun packages/libraries/ts/dom/checker/scripts/build-wasm.effect.ts"
   },
   "workspaces": {
     "packages": [
@@ -34,7 +34,7 @@
   "devDependencies": {
     "@sgt-build/oxlint-config": "0.15.0",
     "@sgt-build/oxlint-config-worker": "0.15.0",
-    "@sgt-build/tsconfig": "0.15.0",
+    "@sgt-build/tsconfig": "0.27.0",
     "@typescript/native": "catalog:",
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2007",

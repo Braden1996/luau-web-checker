@@ -7,7 +7,7 @@
       "devDependencies": {
         "@sgt-build/oxlint-config": "0.15.0",
         "@sgt-build/oxlint-config-worker": "0.15.0",
-        "@sgt-build/tsconfig": "0.15.0",
+        "@sgt-build/tsconfig": "0.27.0",
         "@typescript/native": "catalog:",
         "oxlint": "1.93.0",
         "oxlint-tsgolint": "7.0.2007",
@@ -15,7 +15,7 @@
         "typescript": "catalog:",
       },
     },
-    "packages/libraries/ts/dom/luau-web-checker": {
+    "packages/libraries/ts/dom/checker": {
       "name": "luau-web-checker",
       "version": "0.4.0",
       "devDependencies": {
@@ -378,7 +378,7 @@
 
     "@sgt-build/oxlint-config-worker": ["@sgt-build/oxlint-config-worker@0.15.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.15.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-sGJ0t2jFYB1qIlQdP+um/nQfCPRVtsn/c6gYmwFBF+fWE5XkdevVqq6sTQ7jR+8n4RnHtdIj4LJZ9rklwCQuAw=="],
 
-    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.15.0", "", {}, "sha512-scgFkQLUFL3xwr4qlQjgxHLZv2SDlODzXlZVtIa0AzYbhYUHQ/2bKNTg6fUzrojc/DacGxiyDofk/DP0Qrqwcg=="],
+    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.27.0", "", {}, "sha512-/UBegNdssbFRL2JaGCr1oY3tNW6ndINsMgWJ3p2DYAK3ryRLGnGnjFA1bY8VZCKP7/2Kmixp9TuDMFY1tuTIgA=="],
 
     "@shikijs/core": ["@shikijs/core@4.6.0", "", { "dependencies": { "@shikijs/primitive": "4.6.0", "@shikijs/types": "4.6.0", "@shikijs/vscode-textmate": "^10.1.0", "@types/hast": "^3.0.5", "hast-util-to-html": "^9.0.6" } }, "sha512-bfd4OKgvoyXYiYmMRuleA656P4V7M/Du9lcTl38Ngm6KszMj7bq4J1IGZwSYR4c95Tv5UQALtYNWUwaI9UT3xw=="],
 
@@ -720,7 +720,7 @@
 
     "lru-cache": ["lru-cache@11.5.3", "", {}, "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg=="],
 
-    "luau-web-checker": ["luau-web-checker@workspace:packages/libraries/ts/dom/luau-web-checker"],
+    "luau-web-checker": ["luau-web-checker@workspace:packages/libraries/ts/dom/checker"],
 
     "magic-string": ["magic-string@1.4.5", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.6.0" } }, "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="],
 

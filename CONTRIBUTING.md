@@ -2,8 +2,7 @@
 
 ## Setup
 
-Install [mise](https://mise.jdx.dev/) and run `mise install`. The pinned Sergeant 0.15.0 config tarballs
-must be available in the sibling `../sergeant/dist/npm/` directory. CI populates that directory from npm.
+Install [mise](https://mise.jdx.dev/) and run `mise install`. Run `sgt install --frozen` to install the pinned presets from npm.
 
 Run these commands from the repository root:
 
@@ -24,7 +23,7 @@ See the [Sergeant playbook](https://github.com/Braden1996/sergeant#readme) for w
 
 ## Layout
 
-- `packages/libraries/ts/dom/luau-web-checker/` contains the npm package, C++ wrapper, build scripts, and agreement tests.
+- `packages/libraries/ts/dom/checker/` contains the npm package, C++ wrapper, build scripts, and agreement tests.
 - `packages/runtimes/docs/` contains the Astro and Starlight site. The site checks its Luau examples with the workspace
   package while building. Its playground uses CodeMirror and a Web Worker.
 - `mise.toml` and `mise.lock` pin Luau, luau-lsp, and the build toolchain.

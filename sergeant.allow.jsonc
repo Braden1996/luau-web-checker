@@ -3,61 +3,61 @@
   "allow": [
     {
       "rule": "boundaries/barrel",
-      "file": "packages/libraries/ts/dom/luau-web-checker/src/expressive-code.ts",
+      "file": "packages/libraries/ts/dom/checker/src/expressive-code.ts",
       "count": 1,
       "reason": "Preserves the published package entry point."
     },
     {
       "rule": "boundaries/barrel",
-      "file": "packages/libraries/ts/dom/luau-web-checker/src/index.ts",
+      "file": "packages/libraries/ts/dom/checker/src/index.ts",
       "count": 1,
       "reason": "Preserves the published package entry point."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/agreement.test.ts",
+      "file": "packages/libraries/ts/dom/checker/tests/fixtures/agreement.test.ts",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/expressive-code.test.ts",
+      "file": "packages/libraries/ts/dom/checker/tests/fixtures/expressive-code.test.ts",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/require/.luaurc",
+      "file": "packages/libraries/ts/dom/checker/tests/fixtures/require/.luaurc",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/stdlib/settings.json",
+      "file": "packages/libraries/ts/dom/checker/tests/fixtures/stdlib/settings.json",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/pretty.test.ts",
+      "file": "packages/libraries/ts/dom/checker/tests/pretty.test.ts",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/queries.test.ts",
+      "file": "packages/libraries/ts/dom/checker/tests/fixtures/queries.test.ts",
       "count": 1,
       "reason": "Keeps the library test suite and its fixtures in the requested tests directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/wasm/CMakeLists.txt",
+      "file": "packages/libraries/ts/dom/checker/wasm/CMakeLists.txt",
       "count": 1,
       "reason": "Keeps the CMake inputs together in the library's wasm directory."
     },
     {
       "rule": "boundaries/layout",
-      "file": "packages/libraries/ts/dom/luau-web-checker/wasm/checker.cpp",
+      "file": "packages/libraries/ts/dom/checker/wasm/checker.cpp",
       "count": 1,
       "reason": "Keeps the CMake inputs together in the library's wasm directory."
     },

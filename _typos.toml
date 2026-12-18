@@ -1,5 +1,5 @@
 [files]
 extend-exclude = [
-  "packages/libraries/ts/dom/luau-web-checker/tests/fixtures/ui/errors.luau",
+  "packages/libraries/ts/dom/checker/tests/fixtures/ui/errors.luau",
   "packages/runtimes/docs/src/content/docs/examples/errors.mdx",
 ]
