@@ -5,8 +5,8 @@
     "": {
       "name": "luau-web-checker",
       "devDependencies": {
-        "@sgt-build/oxlint-config": "0.15.0",
-        "@sgt-build/oxlint-config-worker": "0.15.0",
+        "@sgt-build/oxlint-config": "0.27.0",
+        "@sgt-build/oxlint-config-worker": "0.27.0",
         "@sgt-build/tsconfig": "0.27.0",
         "@typescript/native": "catalog:",
         "oxlint": "1.93.0",
@@ -374,9 +374,9 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.15.0", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-Psi+3GkFqi0q1NIYdW7eAbAkgXwCzKB28MFC2iKZr3AZzxtR87eMAZ5o00qWlvl9OTY5PUPoxvr+3ygmJJMrVw=="],
+    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.27.0", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-YW+UkSm27HfRH59Ib0dXc0ZZESlB5+IGWpH4+fIaqmVZv8haEQpo8/yFDMn9mQAJyleQXt1nsguP499RpSj4Xg=="],
 
-    "@sgt-build/oxlint-config-worker": ["@sgt-build/oxlint-config-worker@0.15.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.15.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-sGJ0t2jFYB1qIlQdP+um/nQfCPRVtsn/c6gYmwFBF+fWE5XkdevVqq6sTQ7jR+8n4RnHtdIj4LJZ9rklwCQuAw=="],
+    "@sgt-build/oxlint-config-worker": ["@sgt-build/oxlint-config-worker@0.27.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.27.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-eW9ILvbfTSKNv9KscMS6TZRhOCbVVjpDfeapau8MInwRSTMYGH9vpixA6YCHpdHplBzMV8Bso4vchIHgt38hXQ=="],
 
     "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.27.0", "", {}, "sha512-/UBegNdssbFRL2JaGCr1oY3tNW6ndINsMgWJ3p2DYAK3ryRLGnGnjFA1bY8VZCKP7/2Kmixp9TuDMFY1tuTIgA=="],
 
