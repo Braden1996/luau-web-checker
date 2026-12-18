@@ -38,6 +38,17 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo 'found=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Remove workspace-only source conditions from the distribution
+        working-directory: packages/libraries/ts/dom/checker
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+          for (const entry of Object.values(pkg.exports)) {
+            if (typeof entry === "object") delete entry["@sgt-build/source"];
+          }
+          writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          JS
       - uses: Braden1996/sergeant-releases/actions/release-npm@v0.27.1 # zizmor: ignore[unpinned-uses]
         if: steps.existing.outputs.found != 'true'
         with:
