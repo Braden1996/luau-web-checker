@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
-    "wasm:prepare": "bun packages/libraries/ts/dom/luau-web-checker/scripts/build-wasm.effect.ts"
+    "wasm:prepare": "bun packages/libraries/ts/dom/checker/scripts/build-wasm.effect.ts"
   },
   "workspaces": {
     "packages": [

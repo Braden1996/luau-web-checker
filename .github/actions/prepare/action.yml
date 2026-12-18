@@ -18,7 +18,7 @@ runs:
       if: inputs.cache == 'true'
       with:
         path: .build/wasm-artifacts
-        key: wasm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'mise.lock', 'packages/libraries/ts/dom/luau-web-checker/wasm/**', 'packages/libraries/ts/dom/luau-web-checker/scripts/build-wasm.effect.ts', 'packages/libraries/ts/dom/luau-web-checker/scripts/wasm-inputs.ts') }}
+        key: wasm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'mise.lock', 'packages/libraries/ts/dom/checker/wasm/**', 'packages/libraries/ts/dom/checker/scripts/build-wasm.effect.ts', 'packages/libraries/ts/dom/checker/scripts/wasm-inputs.ts') }}
     - name: Prepare WASM
       shell: bash
       env:

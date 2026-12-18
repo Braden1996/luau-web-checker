@@ -39,7 +39,7 @@ jobs:
       - uses: Braden1996/sergeant-releases/actions/release-npm@v0.27.0 # zizmor: ignore[unpinned-uses]
         if: steps.existing.outputs.found != 'true'
         with:
-          working-directory: packages/libraries/ts/dom/luau-web-checker
+          working-directory: packages/libraries/ts/dom/checker
           changelog: ../../../../../CHANGELOG.md
           publish: "false"
       - name: Attach standalone WASM and its glue

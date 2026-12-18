@@ -23,7 +23,7 @@ See the [Sergeant playbook](https://github.com/Braden1996/sergeant#readme) for w
 
 ## Layout
 
-- `packages/libraries/ts/dom/luau-web-checker/` contains the npm package, C++ wrapper, build scripts, and agreement tests.
+- `packages/libraries/ts/dom/checker/` contains the npm package, C++ wrapper, build scripts, and agreement tests.
 - `packages/runtimes/docs/` contains the Astro and Starlight site. The site checks its Luau examples with the workspace
   package while building. Its playground uses CodeMirror and a Web Worker.
 - `mise.toml` and `mise.lock` pin Luau, luau-lsp, and the build toolchain.
