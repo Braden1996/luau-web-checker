@@ -2,6 +2,10 @@
   "$schema": "./.sergeant/schema.json",
   "plugins": ["ts", "bun", "oxlint", "astro", "actionlint", "zizmor", "shellcheck", "secrets"],
   "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+  "unused": {
+    "enabled": true,
+    "rules": { "testOnly": "error", "devOnly": "error" },
+  },
   "typescript": {
     "checker": "tsc",
   },
