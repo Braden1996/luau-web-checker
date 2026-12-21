@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { Checker } from "luau-web-checker";
 
 /** The example API's source. The build runs from site/, where `src/lib/` is. */
-export function exampleApi(): string {
+function exampleApi(): string {
   return readFileSync(join(process.cwd(), "src", "lib", "example-api.d.luau"), "utf8");
 }
 

@@ -2,7 +2,7 @@
 
 import type { Definitions } from "./protocol.ts";
 
-export interface Example {
+interface Example {
   readonly id: string;
   readonly label: string;
   readonly definitions: Definitions;

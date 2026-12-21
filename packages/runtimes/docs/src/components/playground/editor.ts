@@ -36,18 +36,18 @@ interface Position {
 }
 
 /** A document offset as a 1-based line and column. */
-export function toPosition(doc: Text, offset: number): Position {
+function toPosition(doc: Text, offset: number): Position {
   const line = doc.lineAt(offset);
   return { line: line.number, column: offset - line.from + 1 };
 }
 
 /** A 1-based line and column as a document offset, clamped to the document. */
-export function toOffset(doc: Text, position: Position): number {
+function toOffset(doc: Text, position: Position): number {
   const line = doc.line(Math.min(Math.max(position.line, 1), doc.lines));
   return Math.min(line.from + position.column - 1, line.to);
 }
 
-export interface EditorHooks {
+interface EditorHooks {
   readonly client: CheckerClient;
   readonly settings: () => Settings;
   readonly onChecked: (errors: number, warnings: number) => void;
