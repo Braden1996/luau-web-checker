@@ -5,8 +5,8 @@ import { join } from "node:path";
 export function wasmInputDigest(root: string, unit: string): string {
   const hash = createHash("sha256");
   for (const input of [
-    join(unit, "wasm", "checker.cpp"),
-    join(unit, "wasm", "CMakeLists.txt"),
+    join(unit, "src", "wasm", "checker.cpp"),
+    join(unit, "src", "wasm", "CMakeLists.txt"),
     join(root, "mise.toml"),
     join(root, "mise.lock"),
     join(unit, "scripts", "build-wasm.effect.ts"),

@@ -110,7 +110,7 @@ export function loadModule(wasm?: WasmSource): Promise<LuauCheckerModule> {
   return defaultModule;
 }
 
-// The native side returns JSON it builds itself (wasm/checker.cpp); each entry is still checked, so a mismatch
+// The native side returns JSON it builds itself (src/wasm/checker.cpp); each entry is still checked, so a mismatch
 // between the two halves fails loudly instead of handing out wrongly typed objects.
 type Guard<T> = (value: unknown) => value is T;
 

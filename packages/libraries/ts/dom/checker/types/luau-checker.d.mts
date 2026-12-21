@@ -1,4 +1,4 @@
-// Types for dist/luau-checker.mjs, the Emscripten module that scripts/build-wasm.effect.ts builds from wasm/checker.cpp.
+// Types for dist/luau-checker.mjs, the Emscripten module that scripts/build-wasm.effect.ts builds from src/wasm/checker.cpp.
 // The class mirrors `Checker` in checker.cpp; its JSON strings are parsed by src/index.ts. Positions given to
 // typeAt and autocomplete are 0-based; positions in the returned JSON are 1-based.
 

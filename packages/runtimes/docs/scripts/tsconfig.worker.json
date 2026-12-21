@@ -1,0 +1,5 @@
+{
+  "extends": "@sgt-build/tsconfig/worker",
+  "compilerOptions": { "customConditions": [] },
+  "include": ["../types/**/*.d.ts", "../src/**/*.worker.ts"]
+}
