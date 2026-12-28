@@ -1,7 +1,7 @@
 {
   "extends": ["../../../tsconfig.base.json", "@sgt-build/tsconfig/astro"],
   "compilerOptions": {
-    "types": ["node"],
+    "types": ["node", "astro/client"],
     "lib": ["ES2024", "DOM", "DOM.Iterable", "WebWorker"]
   }
 }

@@ -67,6 +67,8 @@ export function hoverLabel(hover: Hover): string {
       return `.${hover.name}: ${hover.type}`;
     case "type":
       return hover.type === hover.name ? `type ${hover.name}` : `type ${hover.name} = ${hover.type}`;
+    default:
+      throw new Error("Unknown hover kind");
   }
 }
 

@@ -12,7 +12,7 @@ function exampleApi(): string {
 
 let shared: Promise<Checker> | undefined;
 
-export function siteChecker(): Promise<Checker> {
+export async function siteChecker(): Promise<Checker> {
   shared ??= Checker.create({ definitions: { "@example": exampleApi() }, strict: true });
-  return shared;
+  return await shared;
 }

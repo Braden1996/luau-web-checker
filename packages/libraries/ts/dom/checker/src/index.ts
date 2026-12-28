@@ -102,12 +102,12 @@ function moduleOptions(wasm: WasmSource): ModuleOptions {
 }
 
 /** Instantiates the WebAssembly module. Without `wasm` the instance is shared by every checker. */
-export function loadModule(wasm?: WasmSource): Promise<LuauCheckerModule> {
+export async function loadModule(wasm?: WasmSource): Promise<LuauCheckerModule> {
   if (wasm !== undefined) {
-    return createLuauChecker(moduleOptions(wasm));
+    return await createLuauChecker(moduleOptions(wasm));
   }
   defaultModule ??= createLuauChecker();
-  return defaultModule;
+  return await defaultModule;
 }
 
 // The native side returns JSON it builds itself (src/wasm/checker.cpp); each entry is still checked, so a mismatch
@@ -219,14 +219,15 @@ export class Checker {
 
   /** Type errors, syntax errors and lint warnings, as `luau-lsp analyze` reports them, sorted by position. */
   check(name: string): Diagnostic[] {
-    return parseList(this.#live().check(name), isDiagnostic).toSorted(
-      (a, b) => a.line - b.line || a.column - b.column || compareText(a, b),
-    );
+    return parseList(this.#live().check(name), isDiagnostic).toSorted((a, b) => {
+      const order = comparePosition(a, b);
+      return order === 0 ? compareText(a, b) : order;
+    });
   }
 
   /** Every identifier in the module with its type, in source order. Call after `check`. */
   hovers(name: string): Hover[] {
-    return parseList(this.#live().hovers(name), isHover).toSorted((a, b) => a.line - b.line || a.column - b.column);
+    return parseList(this.#live().hovers(name), isHover).toSorted(comparePosition);
   }
 
   /**
@@ -268,6 +269,10 @@ function contains(range: Range, position: Position): boolean {
   const beforeEnd =
     position.line < range.endLine || (position.line === range.endLine && position.column < range.endColumn);
   return afterStart && beforeEnd;
+}
+
+function comparePosition(a: Position, b: Position): number {
+  return a.line === b.line ? a.column - b.column : a.line - b.line;
 }
 
 function compareText(a: Diagnostic, b: Diagnostic): number {

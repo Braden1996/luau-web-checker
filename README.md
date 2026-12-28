@@ -33,7 +33,7 @@ Releases are attached to [GitHub releases](https://github.com/Braden1996/luau-we
 tarball. Install it by URL, and your lockfile records its integrity hash:
 
 ```sh
-bun add https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.0/luau-web-checker-0.4.0.tgz
+bun add https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.2/luau-web-checker-0.4.2.tgz
 ```
 
 The package is about 3.3 MB, almost all of it the `.wasm` file (about 1 MB compressed).

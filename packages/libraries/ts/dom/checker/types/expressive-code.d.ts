@@ -1,4 +1,4 @@
-import type {} from "@expressive-code/core";
+import "@expressive-code/core";
 
 interface LuauTypesStyleSettings {
   background: string;

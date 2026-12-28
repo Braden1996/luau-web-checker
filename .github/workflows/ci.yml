@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   ci-ok:
+    name: Check the library and docs
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -22,13 +23,21 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           seal-sysctl: "true"
           github-cache: "true"
-      - uses: ./.github/actions/prepare
+      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+        env:
+          MISE_DISABLE_TOOLS: http:sgt
         with:
           cache: "true"
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .build/wasm-artifacts
+          key: wasm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'mise.lock', 'packages/libraries/ts/dom/checker/src/wasm/**', 'packages/libraries/ts/dom/checker/scripts/build-wasm.effect.ts', 'packages/libraries/ts/dom/checker/scripts/wasm-inputs.ts') }}
+      - name: Prepare WASM and library exports
+        run: bash .github/prepare.sh
+      - uses: Braden1996/sergeant-releases/actions/ci@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           install: "false"

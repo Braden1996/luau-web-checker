@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-28
+
+### Changed
+
+- Diagnostics and hovers now use the same source ordering. Diagnostics at the same position still sort by message.
+- The release checks the browser worker and the Luau agreement fixtures with Sergeant 0.34.1.
+
 ## [0.4.1] - 2026-12-18
 
 ### Changed
@@ -65,7 +72,8 @@ All notable changes to this project are documented here. The format follows
 - Definitions files, `disabledGlobals` (luau-lsp's `types.disabledGlobals`) and a `strict` default mode.
 - Agreement tests: every fixture's diagnostics must equal `luau-lsp analyze`'s.
 
-[Unreleased]: https://github.com/Braden1996/luau-web-checker/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/Braden1996/luau-web-checker/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/Braden1996/luau-web-checker/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/Braden1996/luau-web-checker/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Braden1996/luau-web-checker/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Braden1996/luau-web-checker/compare/v0.2.0...v0.3.0

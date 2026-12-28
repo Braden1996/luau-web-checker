@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build the documentation
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -21,22 +22,29 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           seal-sysctl: "true"
-      - uses: ./.github/actions/prepare
-      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+        env:
+          MISE_DISABLE_TOOLS: http:sgt
+        with:
+          cache: "false"
+      - name: Prepare WASM and library exports
+        run: bash .github/prepare.sh
+      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           unit: docs
           output-path: .sergeant/out/luau-web-checker/docs
 
   deploy:
+    name: Publish GitHub Pages
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      pages: write
-      id-token: write
+      pages: write # Publish the built site.
+      id-token: write # Authenticate the Pages deployment.
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

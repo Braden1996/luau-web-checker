@@ -10,9 +10,14 @@ export interface Settings {
 }
 
 export interface CheckerClient {
-  check(source: string, settings: Settings): Promise<readonly Diagnostic[]>;
-  hover(source: string, settings: Settings, line: number, column: number): Promise<Hover | undefined>;
-  complete(source: string, settings: Settings, line: number, column: number): Promise<readonly Completion[]>;
+  readonly check: (source: string, settings: Settings) => Promise<readonly Diagnostic[]>;
+  readonly hover: (source: string, settings: Settings, line: number, column: number) => Promise<Hover | undefined>;
+  readonly complete: (
+    source: string,
+    settings: Settings,
+    line: number,
+    column: number,
+  ) => Promise<readonly Completion[]>;
 }
 
 type Body = Request extends infer R ? (R extends Request ? Omit<R, "id"> : never) : never;
@@ -31,8 +36,8 @@ export function createClient(): CheckerClient {
     pending.delete(event.data.id);
   });
 
-  const send = (body: Body): Promise<Response> =>
-    new Promise((resolve) => {
+  const send = async (body: Body): Promise<Response> =>
+    await new Promise<Response>((resolve) => {
       const id = nextId;
       nextId += 1;
       pending.set(id, resolve);

@@ -282,6 +282,8 @@ function heading(hover: Hover): string {
       return `.${hover.name}: `;
     case "type":
       return `type ${hover.name} = `;
+    default:
+      throw new Error("Unknown hover kind");
   }
 }
 

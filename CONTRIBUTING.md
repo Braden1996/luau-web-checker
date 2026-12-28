@@ -2,13 +2,15 @@
 
 ## Setup
 
-Install [mise](https://mise.jdx.dev/) and run `mise install`. Run `sgt install --frozen` to install the pinned presets from npm.
+Install [mise](https://mise.jdx.dev/) and run `mise install`.
 
 Run these commands from the repository root:
 
 ```sh
 mise exec -- bun run wasm:prepare
-mise exec -- sgt install
+mise exec -- sgt install --frozen
+mise exec -- sgt run library-dist
+mise exec -- sgt run docs-content
 mise exec -- sgt doctor
 mise exec -- sgt check
 mise exec -- sgt test

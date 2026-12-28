@@ -1,26 +1,43 @@
 {
   "$schema": "./.sergeant/schema.json",
-  "plugins": ["ts", "bun", "oxlint", "astro", "actionlint", "zizmor", "shellcheck", "secrets"],
-  "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
-  "unused": {
-    "enabled": true,
-    "rules": { "testOnly": "error", "devOnly": "error" },
+  "plugins": ["ts", "bun", "oxlint", "syncpack", "astro", "actionlint", "zizmor", "shellcheck", "secrets"],
+  "workspace": {
+    "manager": "bun",
+    "libraries": ["packages/libraries/ts/*/*"],
+    "runtimes": ["packages/runtimes/*"],
+  },
+  "lint": {
+    "warnings": "error",
   },
   "typescript": {
     "checker": "tsc",
+    "typeAwareLint": true,
   },
-  "cache": {
-    "untrackable": "degrade",
+  "unused": {
+    "enabled": true,
+    "rules": {
+      "dependencies": "error",
+      "units": "error",
+      "testOnly": "error",
+      "devOnly": "error",
+      "declarations": "error",
+      "members": "error",
+      "subsystems": "error",
+    },
   },
   "boundaries": {
     "noUnitCycles": true,
+    "enforcePublishable": true,
+    "layers": [["@luau-web-checker/checker"], ["@luau-web-checker/docs"]],
   },
   "tasks": {
     "library-dist": {
       "cache": true,
       "run": ["bun", "packages/libraries/ts/dom/checker/scripts/build-dist.effect.ts"],
       "inputs": [
-        { "project": "@luau-web-checker/checker" },
+        {
+          "project": "@luau-web-checker/checker",
+        },
         "!packages/libraries/ts/dom/checker/tests",
         "tsconfig.base.json",
         "mise.toml",
@@ -37,7 +54,13 @@
     "docs-content": {
       "cache": true,
       "run": ["bun", "packages/runtimes/docs/scripts/sync-docs.effect.ts"],
-      "inputs": ["CHANGELOG.md", "CONTRIBUTING.md", { "deps": "packages/runtimes/docs/scripts/sync-docs.effect.ts" }],
+      "inputs": [
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        {
+          "deps": "packages/runtimes/docs/scripts/sync-docs.effect.ts",
+        },
+      ],
       "outputs": ["changelog.md", "contributing.md"],
       "into": "packages/runtimes/docs/src/content/docs/project/generated",
     },
@@ -47,12 +70,21 @@
       "run": ["bun", "test", "./packages/libraries/ts/dom/checker/tests/fixtures", "./packages/runtimes/docs/fixtures"],
       "tools": ["luau-lsp"],
       "dependsOn": ["library-dist"],
-      "inputs": [{ "project": "@luau-web-checker/docs" }],
+      "inputs": [
+        {
+          "project": "@luau-web-checker/docs",
+        },
+      ],
     },
     "pack": {
       "run": ["bun", "packages/libraries/ts/dom/checker/scripts/check-pack.effect.ts"],
       "dependsOn": ["library-dist"],
-      "inputs": [{ "project": "@luau-web-checker/checker" }, "package.json"],
+      "inputs": [
+        {
+          "project": "@luau-web-checker/checker",
+        },
+        "package.json",
+      ],
     },
     "docs-types": {
       "run": [
@@ -64,7 +96,12 @@
         "packages/runtimes/docs/scripts/tsconfig.ec.json",
       ],
       "dependsOn": ["library-dist"],
-      "inputs": [{ "project": "@luau-web-checker/docs" }, "tsconfig.base.json"],
+      "inputs": [
+        {
+          "project": "@luau-web-checker/docs",
+        },
+        "tsconfig.base.json",
+      ],
     },
   },
 }

@@ -3,18 +3,18 @@
 // typeAt and autocomplete are 0-based; positions in the returned JSON are 1-based.
 
 export interface NativeChecker {
-  addDefinitions(packageName: string, source: string): string;
-  disableGlobal(name: string): boolean;
-  setStrict(strict: boolean): void;
-  setSource(name: string, source: string): void;
-  removeSource(name: string): void;
-  setAlias(name: string, directory: string): void;
-  check(name: string): string;
-  hovers(name: string): string;
-  typeAt(name: string, line: number, column: number): string;
-  autocomplete(name: string, line: number, column: number): string;
+  readonly addDefinitions: (packageName: string, source: string) => string;
+  readonly disableGlobal: (name: string) => boolean;
+  readonly setStrict: (strict: boolean) => void;
+  readonly setSource: (name: string, source: string) => void;
+  readonly removeSource: (name: string) => void;
+  readonly setAlias: (name: string, directory: string) => void;
+  readonly check: (name: string) => string;
+  readonly hovers: (name: string) => string;
+  readonly typeAt: (name: string, line: number, column: number) => string;
+  readonly autocomplete: (name: string, line: number, column: number) => string;
   /** Frees the C++ object (embind). */
-  delete(): void;
+  readonly delete: () => void;
 }
 
 export interface LuauCheckerModule {

@@ -32,10 +32,12 @@
     }
   },
   "devDependencies": {
-    "@sgt-build/oxlint-config": "0.27.0",
-    "@sgt-build/oxlint-config-worker": "0.27.0",
-    "@sgt-build/tsconfig": "0.27.0",
+    "@sgt-build/oxlint-config": "0.34.1",
+    "@sgt-build/oxlint-config-worker": "0.34.1",
+    "@sgt-build/syncpack-config": "0.34.1",
+    "@sgt-build/tsconfig": "0.34.1",
     "@typescript/native": "catalog:",
+    "syncpack": "15.6.0",
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2007",
     "typescript": "catalog:",

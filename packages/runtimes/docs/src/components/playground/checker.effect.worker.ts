@@ -12,13 +12,13 @@ const MODULE = "playground.luau";
 const checkers = new Map<Definitions, Promise<Checker>>();
 const sources = new Map<Definitions, string>();
 
-function checkerFor(definitions: Definitions): Promise<Checker> {
+async function checkerFor(definitions: Definitions): Promise<Checker> {
   let checker = checkers.get(definitions);
   if (checker === undefined) {
     checker = Checker.create(definitions === "example" ? { definitions: { "@example": exampleApi } } : {});
     checkers.set(definitions, checker);
   }
-  return checker;
+  return await checker;
 }
 
 // The identifier under a position (module lines, 1-based), moved to the editor's lines.

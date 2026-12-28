@@ -13,20 +13,27 @@ concurrency:
 
 jobs:
   publish:
+    name: Publish the verified package
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
-      contents: write
+      contents: write # Attach the tarball, WASM and checksums to the release.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           seal-sysctl: "true"
-      - uses: ./.github/actions/prepare
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+        env:
+          MISE_DISABLE_TOOLS: http:sgt
+        with:
+          cache: "false"
+      - name: Prepare WASM and library exports
+        run: bash .github/prepare.sh
+      - uses: Braden1996/sergeant-releases/actions/ci@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           install: "false"
       - name: Find existing release
@@ -49,7 +56,7 @@ jobs:
           }
           writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
           JS
-      - uses: Braden1996/sergeant-releases/actions/release-npm@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/release-npm@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         if: steps.existing.outputs.found != 'true'
         with:
           working-directory: packages/libraries/ts/dom/checker

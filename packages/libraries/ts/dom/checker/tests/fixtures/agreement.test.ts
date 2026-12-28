@@ -118,7 +118,15 @@ function luauLsp(
 }
 
 const sortReported = (list: readonly Reported[]): Reported[] =>
-  list.toSorted((a, b) => a.line - b.line || a.column - b.column || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0));
+  list.toSorted((a, b) => {
+    if (a.line !== b.line) {
+      return a.line - b.line;
+    }
+    if (a.column !== b.column) {
+      return a.column - b.column;
+    }
+    return a.text < b.text ? -1 : a.text > b.text ? 1 : 0;
+  });
 
 const fixtures = readdirSync(fixturesDir, { withFileTypes: true })
   .flatMap((entry) => (entry.isDirectory() ? [entry.name] : []))

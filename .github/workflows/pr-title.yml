@@ -7,11 +7,16 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pr-title-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   pr-title:
+    name: Validate pull request title
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: Braden1996/sergeant-releases/actions/pr-title@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/pr-title@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           scopes: wasm,api,tests,ci,site,docs,deps,repo

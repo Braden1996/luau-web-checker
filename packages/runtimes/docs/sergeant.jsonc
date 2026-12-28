@@ -1,6 +1,6 @@
 {
   "name": "@luau-web-checker/docs",
-  "kind": "astro",
+  "kind": "astro:app",
   "dependencies": ["@luau-web-checker/checker"],
   "reads": ["CHANGELOG.md", "CONTRIBUTING.md", "packages/libraries/ts/dom/checker/dist"],
 }
